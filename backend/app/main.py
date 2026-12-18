@@ -1,4 +1,3 @@
-from fastapi.middleware.cors import CORSMiddleware
 from __future__ import annotations
 import json, os, re, secrets, base64, hashlib, hmac, time
 from datetime import datetime, timedelta, timezone
