@@ -1,3 +1,4 @@
+from fastapi.middleware.cors import CORSMiddleware
 from __future__ import annotations
 import json, os, re, secrets, base64, hashlib, hmac, time
 from datetime import datetime, timedelta, timezone
@@ -126,6 +127,16 @@ def brief_access(s:Session, bid:int, user:User):
     return b
 
 app=FastAPI(title='BriefReady API', version='1.0.0', description='Evidence-grounded project brief workflow')
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "https://briefready-live.vercel.app"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 origins=[x.strip() for x in os.getenv('FRONTEND_ORIGINS','http://localhost:5173').split(',') if x.strip()]
 app.add_middleware(CORSMiddleware,allow_origins=origins,allow_credentials=True,allow_methods=['*'],allow_headers=['*'])
 
