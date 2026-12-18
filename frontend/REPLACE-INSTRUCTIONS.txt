@@ -1,0 +1,26 @@
+BRIEFREADY - FULL PREMIUM FRONTEND REPLACEMENT
+
+This package contains the complete frontend folder (React/Vite source, styles, assets, package.json, lockfile, Vite config, and .env.example).
+
+REPLACE STEPS (Windows / VS Code):
+1. Stop the frontend dev server with Ctrl+C. Keep the backend terminal running.
+2. Make a backup copy of your current project/frontend folder (for example frontend-backup).
+3. Extract this ZIP.
+4. Copy the extracted frontend folder into your project root and choose Replace files when Windows asks.
+   Your project should have: project-root/frontend/package.json and project-root/frontend/src/App.jsx.
+5. Open a NEW terminal in VS Code and run:
+   cd frontend
+   npm install
+6. Create frontend/.env if it does not exist, with:
+   VITE_API_BASE_URL=http://127.0.0.1:8000
+7. Run:
+   npm run dev
+
+IMPORTANT COMPATIBILITY NOTE:
+This frontend expects the backend API routes used in src/App.jsx, including /auth/register, /auth/login, /auth/me, /workspaces, /workspaces/{id}/briefs, /documents/extract, /ai/analyze, /briefs/{id}/comments, /briefs/{id}/versions, /briefs/{id}/status, and /briefs/{id}/export.pdf.
+Your running backend must expose these routes. If a request returns 404, the frontend and backend API contracts differ; do not change database settings or paste secrets. Share the sanitized 404 endpoint and we can align the API.
+
+Google sign-in requires OAuth client configuration; this frontend shows the setup note until configured.
+Gemini analysis requires a valid Gemini API key in the BACKEND environment only. Never put secrets in VITE_ variables or commit .env files.
+
+The source ZIP is provided for replacement; run npm install and npm run build locally to validate against your machine's installed Node.js version.
