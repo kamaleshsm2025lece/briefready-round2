@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # BriefReady — Round 3 build | THE TOPPERS
 
 BriefReady turns unstructured client requests into editable, evidence-grounded project briefs. The product is designed around three stages: intake, evidence verification, and team alignment.
@@ -108,3 +109,26 @@ The backend creates the initial SQLAlchemy tables at startup. For a long-lived p
 This Round 3 package uses the team's existing Round 2 BriefReady React/Vite frontend as its starting codebase and restructures it into separate `frontend/` and `backend/` directories. Round 3 additions include the FastAPI backend, database/authentication layer, AI analysis and evidence checks, document extraction, collaboration endpoints, deployment configuration and updated interface. Existing Round 2 source was not newly authored during Round 3. Confirm the final disclosure format with the organizers and follow the event's rules for identifying reused code and AI-assisted work.
 
 AI assistance was used in planning and implementation. Third-party libraries and services are listed in `backend/requirements.txt` and `frontend/package.json`.
+=======
+# BriefReady · Round 2 frontend
+
+This is a ready-to-apply React + Vite frontend overlay for the BriefReady project. It replaces the starter app files and keeps the existing dependencies.
+
+## Apply to the Vite project
+
+Copy `src/App.jsx`, `src/App.css`, `src/index.css`, `index.html`, and `public/briefready.svg` into the matching locations in the existing project. Allow Windows to replace `src/App.jsx`, `src/App.css`, `src/index.css`, and `index.html` when prompted. Create `public` if it is missing.
+
+Then start or refresh the local app with `npm run dev` and open the local address Vite prints.
+
+## Included
+
+- Responsive intake dashboard and navigation for Overview, Requests, and Briefs.
+- Editable original client request, sample request, deterministic starter analysis, source quotes, and confirmed / needs clarification / still missing groupings.
+- Editable project brief, dynamic deliverables checklist, prioritized client questions, copy brief, copy questions, and text download.
+- Browser-local draft saving with `localStorage`; no server or API is used.
+- Keyboard focus styles, mobile layout, working status messages, and custom favicon.
+
+## Prototype note
+
+The analyzer uses simple phrase matching in the browser. Treat its classifications as a first pass and review the source request before sharing the brief. Drafts stay in the current browser profile.
+>>>>>>> 35688f423567e4fd73586528826dacb88214b1ff
